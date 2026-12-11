@@ -12,6 +12,7 @@ Reads /input/<id>.in, writes the MST total (or -1 if disconnected) to
 /output/<id>.out. Exits with os._exit(0) after an unbuffered os.write.
 """
 import os
+from operator import itemgetter
 
 def main():
     inp = os.listdir('/input')[0]
@@ -30,7 +31,7 @@ def main():
         os.write(fd, b'-1\n')
         os.close(fd)
         os._exit(0)
-    edges = sorted(zip(nums[4::3], nums[2::3], nums[3::3]))
+    edges = sorted(zip(nums[4::3], nums[2::3], nums[3::3]), key=itemgetter(0))
     parent = list(range(n))
     size = [1] * n
     total = 0
